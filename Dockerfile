@@ -10,7 +10,8 @@ ENV DEBIAN_FRONTEND=noninteractive \
     JR_PRO_PER_MIN=120 \
     JR_PRO_DAYS=30 \
     MP_PRO_PRICE=9.9 \
-    PUBLIC_URL=https://www.jovemrio.dev.br
+    PUBLIC_URL=https://www.jovemrio.dev.br \
+    JR_POT=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ca-certificates curl ffmpeg python3 python3-pip chromium fonts-liberation git build-essential \
@@ -27,4 +28,4 @@ RUN npm ci --omit=dev && \
     cd /opt/bgutil-pot/server && npm ci --include=dev && npx tsc
 
 EXPOSE 7860
-CMD ["sh", "-c", "node /opt/bgutil-pot/server/build/main.js --port 4416 --host 127.0.0.1 & exec node dist/server/index.js"]
+CMD node /opt/bgutil-pot/server/build/main.js --port 4416 --host 127.0.0.1 & sleep 3 && exec node dist/server/index.js
