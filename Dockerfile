@@ -24,7 +24,7 @@ RUN base64 -d /tmp/jr-api.tar.gz.b64 > /tmp/jr-api.tar.gz && \
     rm -f /tmp/jr-api.tar.gz.b64 /tmp/jr-api.tar.gz
 RUN npm ci --omit=dev && \
     git clone --single-branch --branch 2.0.2 --depth 1 https://github.com/Brainicism/bgutil-ytdlp-pot-provider.git /opt/bgutil-pot && \
-    cd /opt/bgutil-pot/server && npm ci && npx tsc
+    cd /opt/bgutil-pot/server && npm ci --include=dev && npx tsc
 
 EXPOSE 7860
 CMD ["sh", "-c", "node /opt/bgutil-pot/server/build/main.js --port 4416 --host 127.0.0.1 & exec node dist/server/index.js"]
